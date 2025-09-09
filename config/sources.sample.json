@@ -1,0 +1,47 @@
+{
+  "人民日报": {
+    "type": "newspaper",
+    "base": "http://paper.people.com.cn/rmrb/",
+    "list_patterns": [
+      "pc/layout/{YYYY}{MM}/{DD}/node_01.html",
+      "html/{YYYY}-{MM}/{DD}/nbs.D110000renmrb_01.htm"
+    ],
+    "selectors": {
+      "list_container": ["#pageList", ".swiper-container .swiper-slide"],
+      "title_container": ["#titleList li", "ul.news-list li"],
+      "article": "#ozoom p",
+      "title_h": ["h1", "h2", "h3"]
+    }
+  },
+  "南方日报": {
+    "type": "news",
+    "base": "https://www.southcn.com/",
+    "entry": ["https://www.southcn.com/node_300220.htm"],
+    "note": "实际栏目入口与选择器需根据页面结构更新"
+  },
+  "深圳特区报": {
+    "type": "news",
+    "base": "https://www.sznews.com/",
+    "entry": ["https://www.sznews.com/news/"],
+    "note": "实际栏目入口与选择器需根据页面结构更新"
+  },
+  "新华网": {
+    "type": "portal",
+    "base": "http://www.news.cn/",
+    "entry": [
+      "http://www.news.cn/politics/leaders/xijinping/index.htm"
+    ],
+    "columns": ["第一观察", "学习进行时", "总书记关切事", "纪实·综述"],
+    "note": "可能存在分页与异步加载，必要时改用更稳健的解析"
+  },
+  "求是": {
+    "type": "journal",
+    "base": "http://www.qstheory.cn/",
+    "entry": [
+      "http://www.qstheory.cn/"
+    ],
+    "note": "示例入口，实际按期刊栏目更新"
+  }
+}
+
+

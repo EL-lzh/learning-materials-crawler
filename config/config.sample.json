@@ -1,0 +1,16 @@
+{
+  "output_dir": "./output",
+  "run_time": "09:00",
+  "sources": ["人民日报", "南方日报", "深圳特区报", "新华网", "求是"],
+  "request": {
+    "min_delay_sec": 1,
+    "max_delay_sec": 3,
+    "max_retries": 3,
+    "timeout_sec": 15
+  },
+  "filename": {
+    "max_title_len": 40
+  }
+}
+
+
