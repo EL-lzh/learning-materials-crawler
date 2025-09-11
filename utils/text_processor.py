@@ -50,8 +50,7 @@ class TextProcessor:
         # 先排除
         if self._excluded(text):
             return False, ''
-
-        # 1) 习近平相关新闻（要求标题出现“习近平”）
+        # 1) 习近平相关新闻（要求标题出现"习近平"）
         if '习近平' in title:
             return True, '习近平相关新闻'
 
@@ -84,5 +83,57 @@ class TextProcessor:
             return True, '其他重要文章'
 
         return False, ''
+
+    def extract_author_and_intro(self, content: str) -> tuple[str, str, str]:
+        lines = [l.strip() for l in content.split('\n') if l.strip()]
+        author = ''
+        intro = ''
+        removed_idx = set()
+
+        import re
+        patterns = [
+            re.compile(r'^(作者|记者|本报记者|通讯员)[:：]\s*(.+)$'),
+            re.compile(r'^\(([^)]*记者[^)]*)\)$'),
+            re.compile(r'^（([^）]*记者[^）]*)）$'),
+        ]
+
+        # 从尾部向前检查最多 5 行
+        for i in range(len(lines) - 1, max(-1, len(lines) - 6), -1):
+            line = lines[i]
+            for pat in patterns:
+                m = pat.match(line)
+                if m:
+                    # 取名称或括号内容作为作者字段
+                    author = m.group(2) if m.lastindex and m.lastindex >= 2 else m.group(1)
+                    author = author.strip('（）()：:，,。.')
+                    removed_idx.add(i)
+                    break
+            if author:
+                break
+
+        # 简单的“作者简介”抓取：尾部小括号整句，长度不超过 60 作为简介
+        for i in range(len(lines) - 1, max(-1, len(lines) - 6), -1):
+            if i in removed_idx:
+                continue
+            line = lines[i]
+            if (line.startswith('（') and line.endswith('）')) or (line.startswith('(') and line.endswith(')')):
+                if 2 <= len(line) <= 60:
+                    intro = line
+                    removed_idx.add(i)
+                    break
+
+        # 清洗简介：去掉前后括号与引导词
+        if intro:
+            intro = intro.strip('（）()：:，,。.')
+            # 去掉常见前缀
+            for prefix in ['作者为', '记者为', '本报记者', '通讯员', '记者', '作者']:
+                if intro.startswith(prefix):
+                    intro = intro[len(prefix):].lstrip('：:，,。 .')
+                    break
+            intro = intro.strip()
+
+        # 生成清理后的正文
+        content_clean = '\n'.join(lines[j] for j in range(len(lines)) if j not in removed_idx)
+        return author, intro, content_clean
 
 

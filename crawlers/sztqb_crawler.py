@@ -77,8 +77,9 @@ class ShenzhenTequBaoCrawler(BaseCrawler):
                     'column': column,
                     'url': url,
                 }, title, self.text_processor.highlight_important(content))
-                fname = self.file_manager.build_filename(self.SOURCE_NAME, date_yyyymmdd, title)
-                saved = self.file_manager.save_article(dest_dir, fname, doc)
+                ext = (self.cfg.get('output_format') or 'txt').lower()
+                fname = self.file_manager.build_filename(self.SOURCE_NAME, date_yyyymmdd, title, ext=ext)
+                saved = self.file_manager.save_article(dest_dir, fname, doc, fmt=ext)
                 if self.verbose:
                     print(f'[SAVE][{category}] {saved}')
 

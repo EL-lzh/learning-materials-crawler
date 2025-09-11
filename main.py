@@ -45,6 +45,7 @@ def run_once(date_str: str, sources: list[str], cfg: dict, keywords: dict, sourc
     file_manager = FileManager(cfg.get('output_dir', './output'))
     text_processor = TextProcessor(keywords)
     formatter = Formatter(keywords, max_title_len=cfg.get('filename', {}).get('max_title_len', 40))
+    out_fmt = cfg.get('output_format', 'docx')
 
     for source in sources:
         if source == '人民日报':

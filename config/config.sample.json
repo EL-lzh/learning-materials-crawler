@@ -10,7 +10,8 @@
   },
   "filename": {
     "max_title_len": 40
-  }
+  },
+  "output_format": "docx"  
 }
 
 
